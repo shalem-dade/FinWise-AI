@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinWise AI - Intelligent Loan Eligibility, Credit Analysis & Financial Advisory Platform</title>
+  <meta name="description" content="AI-powered BFSI dashboard for instant loan eligibility checks, credit score analysis, real-time EMI calculations, and personalized financial tips using Claude AI and Google Sheets.">
+  
+  <!-- Styling Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header Block -->
+    <header class="glass-panel">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Shield/Growth Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>FinWise AI</h1>
+          <span>BFSI Intelligent Platform</span>
+        </div>
+      </div>
+      
+      <!-- Tab Navigation Navigation -->
+      <nav id="nav-tabs">
+        <button id="nav-btn-dashboard" class="tab-btn active" data-tab="tab-dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="10" rx="1"/><rect width="7" height="5" x="3" y="15" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button id="nav-btn-eligibility" class="tab-btn" data-tab="tab-eligibility">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check-2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/></svg>
+          Eligibility Checker
+        </button>
+        <button id="nav-btn-credit" class="tab-btn" data-tab="tab-credit">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+          Credit Analyzer
+        </button>
+        <button id="nav-btn-emi" class="tab-btn" data-tab="tab-emi">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          EMI Calculator
+        </button>
+        <button id="nav-btn-advisory" class="tab-btn" data-tab="tab-advisory">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>
+          AI Advisory
+        </button>
+      </nav>
+      
+      <!-- Top header utility actions -->
+      <div class="header-actions">
+        <button id="settings-btn" class="icon-btn" title="API Connections">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </header>
+    
+    <!-- ==================== TABS LAYOUTS ==================== -->
+
+    <!-- MODULE 1: Dashboard Tab -->
+    <main id="tab-dashboard" class="tab-content active">
+      <div class="dashboard-grid">
+        <div class="glass-panel hero-card">
+          <div>
+            <h2>Evaluate, Plan and Improve Your Financial Health</h2>
+            <p>Welcome to FinWise AI. Seamlessly check your credit-backed loan options, calculate exact debt structures, and receive institutional-grade, personalized AI financial strategies built on actual parameters.</p>
+          </div>
+          <div class="hero-buttons">
+            <button id="hero-btn-eligibility" class="btn-primary" onclick="switchTab('tab-eligibility')">
+              Check Loan Eligibility
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <button id="hero-btn-credit" class="btn-secondary" onclick="switchTab('tab-credit')">Analyze Credit Score</button>
+            <button id="hero-btn-emi" class="btn-secondary" onclick="switchTab('tab-emi')">Calculate EMI</button>
+          </div>
+        </div>
+        
+        <div class="overview-sidebar">
+          <div class="glass-panel stat-card">
+            <div class="stat-icon blue">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Last Loan Assessment</span>
+              <span id="stat-last-decision" class="stat-val">Not checked</span>
+            </div>
+          </div>
+          
+          <div class="glass-panel stat-card">
+            <div class="stat-icon green">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Last Credit Score</span>
+              <span id="stat-last-score" class="stat-val">Not analyzed</span>
+            </div>
+          </div>
+          
+          <div class="glass-panel stat-card">
+            <div class="stat-icon purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Current Plan EMI</span>
+              <span id="stat-current-emi" class="stat-val">₹0 / month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Feature Navigation Cards -->
+      <div class="feature-grid">
+        <div class="glass-panel feature-card" onclick="switchTab('tab-eligibility')" onmousemove="tiltCard(event)" onmouseleave="resetCard(event)">
+          <div class="feature-icon">📁</div>
+          <h3>Loan Checker</h3>
+          <p>Instantly check if your income structure matches debt thresholds. Generates approval rates and risk classifications.</p>
+        </div>
+        
+        <div class="glass-panel feature-card" onclick="switchTab('tab-credit')" onmousemove="tiltCard(event)" onmouseleave="resetCard(event)">
+          <div class="feature-icon">📊</div>
+          <h3>Credit Analyzer</h3>
+          <p>Classifies your profile using credit scoring bands. Points out structural areas of credit history optimization.</p>
+        </div>
+        
+        <div class="glass-panel feature-card" onclick="switchTab('tab-emi')" onmousemove="tiltCard(event)" onmouseleave="resetCard(event)">
+          <div class="feature-icon">🧮</div>
+          <h3>EMI Calculator</h3>
+          <p>Plan payment schedules with real-time sliders. Analyzes the total interest footprint of loans dynamically.</p>
+        </div>
+        
+        <div class="glass-panel feature-card" onclick="switchTab('tab-advisory')" onmousemove="tiltCard(event)" onmouseleave="resetCard(event)">
+          <div class="feature-icon">✨</div>
+          <h3>AI Financial Advisory</h3>
+          <p>Generates detailed improvement recommendations based on your calculated parameters using Claude AI reasoning.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODULE 2: Loan Eligibility Checker -->
+    <section id="tab-eligibility" class="tab-content">
+      <div class="module-layout">
+        
+        <!-- Input Form -->
+        <div class="glass-panel form-panel">
+          <div class="module-title">
+            <h2>Loan Eligibility Checker</h2>
+            <p>Evaluate approval odds based on standard debt-to-income models.</p>
+          </div>
+          
+          <form id="eligibility-form" onsubmit="event.preventDefault(); calculateEligibility();">
+            
+            <div class="form-group">
+              <label class="form-label" for="input-salary">
+                Monthly Net Salary (₹)
+                <span id="val-salary" class="value-bubble">₹30,000</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">₹</span>
+                <input id="input-salary" type="number" min="5000" max="1000000" value="30000" class="form-input" oninput="syncInputs('salary')">
+              </div>
+              <input id="slider-salary" type="range" min="5000" max="500000" step="5000" value="30000" class="range-slider" oninput="syncSliders('salary')">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="input-credit-score-elig">
+                Credit Score
+                <span id="val-credit-elig" class="value-bubble">700</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">★</span>
+                <input id="input-credit-score-elig" type="number" min="300" max="900" value="700" class="form-input" oninput="syncInputs('credit-elig')">
+              </div>
+              <input id="slider-credit-elig" type="range" min="300" max="900" step="10" value="700" class="range-slider" oninput="syncSliders('credit-elig')">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="input-existing-emi">
+                Existing EMIs (₹)
+                <span id="val-existing-emi" class="value-bubble">₹5,000</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">₹</span>
+                <input id="input-existing-emi" type="number" min="0" max="500000" value="5000" class="form-input" oninput="syncInputs('existing-emi')">
+              </div>
+              <input id="slider-existing-emi" type="range" min="0" max="150000" step="1000" value="5000" class="range-slider" oninput="syncSliders('existing-emi')">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-requested-loan">
+                Requested Loan Amount (₹)
+                <span id="val-requested-loan" class="value-bubble">₹3,00000</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">₹</span>
+                <input id="input-requested-loan" type="number" min="10000" max="50000000" value="300000" class="form-input" oninput="syncInputs('requested-loan')">
+              </div>
+              <input id="slider-requested-loan" type="range" min="10000" max="3000000" step="10000" value="300000" class="range-slider" oninput="syncSliders('requested-loan')">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-requested-tenure">
+                Loan Tenure (Months)
+                <span id="val-requested-tenure" class="value-bubble">60m</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">⌚</span>
+                <input id="input-requested-tenure" type="number" min="12" max="360" value="60" class="form-input" oninput="syncInputs('requested-tenure')">
+              </div>
+              <input id="slider-requested-tenure" type="range" min="12" max="180" step="12" value="60" class="range-slider" oninput="syncSliders('requested-tenure')">
+            </div>
+
+            <button id="btn-calc-eligibility" type="submit" class="btn-primary action-btn-block">Check Eligibility</button>
+          </form>
+        </div>
+        
+        <!-- Results Column -->
+        <div class="glass-panel result-panel" style="position: relative;">
+          <!-- Spinner loading -->
+          <div id="eligibility-loading" class="loading-overlay">
+            <div class="spinner"></div>
+          </div>
+          
+          <div id="eligibility-placeholder" class="result-placeholder">
+            <div class="result-placeholder-icon">📁</div>
+            <h3>Assessment Result</h3>
+            <p>Fill out the parameters and click compute to run the deterministic eligibility check.</p>
+          </div>
+          
+          <div id="eligibility-result-data" class="result-data" style="display: none;">
+            <div id="eligibility-decision-card" class="decision-card">
+              <span class="decision-status" id="result-decision">Approved</span>
+              <div class="decision-badge" id="result-risk-badge">Low Risk</div>
+            </div>
+            
+            <div class="info-row">
+              <div class="info-cell">
+                <span class="info-cell-label">Max Eligible Loan</span>
+                <span class="info-cell-val highlight-val" id="result-max-loan">₹9,00,000</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-cell-label">Allowed New EMI Cap</span>
+                <span class="info-cell-val" id="result-allowed-emi">₹10,000</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-cell">
+                <span class="info-cell-label">Debt-To-Income (DTI)</span>
+                <span class="info-cell-val" id="result-dti">33%</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-cell-label">Credit Tier</span>
+                <span class="info-cell-val" id="result-credit-tier">Good</span>
+              </div>
+            </div>
+            
+            <!-- Contextual Navigation CTA -->
+            <div class="cta-banner" id="eligibility-cta-box">
+              <div class="cta-banner-text">
+                <h4 id="eligibility-cta-title">Next logical step</h4>
+                <p id="eligibility-cta-desc">Proceed to EMI planning to view interest schedules.</p>
+              </div>
+              <button id="eligibility-cta-btn" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Proceed</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 3: Credit Score Analyzer -->
+    <section id="tab-credit" class="tab-content">
+      <div class="module-layout">
+        
+        <div class="glass-panel form-panel">
+          <div class="module-title">
+            <h2>Credit Score Analyzer</h2>
+            <p>Gauge eligibility parameters and find paths to optimize credit tiers.</p>
+          </div>
+          
+          <form id="credit-form" onsubmit="event.preventDefault(); analyzeCredit();">
+            <div class="form-group">
+              <label class="form-label" for="input-credit-score">
+                Enter Credit Score
+                <span id="val-credit-score" class="value-bubble">700</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">★</span>
+                <input id="input-credit-score" type="number" min="300" max="900" value="700" class="form-input" oninput="syncInputs('credit-only')">
+              </div>
+              <input id="slider-credit-only" type="range" min="300" max="900" step="10" value="700" class="range-slider" oninput="syncSliders('credit-only')">
+            </div>
+            
+            <button id="btn-calc-credit" type="submit" class="btn-primary action-btn-block">Analyze Score</button>
+          </form>
+        </div>
+        
+        <div class="glass-panel result-panel" style="position: relative;">
+          <!-- Spinner -->
+          <div id="credit-loading" class="loading-overlay">
+            <div class="spinner"></div>
+          </div>
+
+          <div id="credit-placeholder" class="result-placeholder">
+            <div class="result-placeholder-icon">📊</div>
+            <h3>Score Insight</h3>
+            <p>Provide your Credit Score to render the dynamic gauge mapping and recommendations list.</p>
+          </div>
+
+          <div id="credit-result-data" class="result-data" style="display: none;">
+            
+            <!-- SVG dial speedometer -->
+            <div class="dial-container">
+              <svg class="svg-dial" viewBox="0 0 240 140">
+                <!-- Outer Arc -->
+                <path class="gauge-track" d="M 30 115 A 90 90 0 0 1 210 115" />
+                <!-- Dynamic Colored fill -->
+                <path id="gauge-fill" class="gauge-fill band-good" d="M 30 115 A 90 90 0 0 1 210 115" />
+                <!-- Indicator Needle -->
+                <polygon id="gauge-needle" class="gauge-needle" points="117,115 120,25 123,115" />
+                <!-- Pivot Circle -->
+                <circle cx="120" cy="115" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              </svg>
+              
+              <div class="gauge-center-text">
+                <div id="result-credit-score" class="gauge-score">700</div>
+                <div id="result-credit-band" class="gauge-band text-good">Good Tier</div>
+              </div>
+            </div>
+
+            <!-- Predefined optimization lists -->
+            <div class="recommendations-box">
+              <h4 id="rec-header-label">Action Items for your Score</h4>
+              <ul id="credit-recs-list" class="recs-list">
+                <li>Maintain credit card spending under 30% credit limit.</li>
+                <li>Ensure payments are made 5 days before dates to avoid billing delays.</li>
+                <li>Avoid applying for credit inquiries in rapid succession.</li>
+              </ul>
+            </div>
+            
+            <div class="cta-banner" style="margin-top: 1.5rem;">
+              <div class="cta-banner-text">
+                <h4>Explore AI-Generated Tips</h4>
+                <p>Unlock custom advisor insights tuned to your parameters.</p>
+              </div>
+              <button id="credit-cta-btn" class="btn-primary" onclick="switchTab('tab-advisory')" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Advisory</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 4: EMI Calculator -->
+    <section id="tab-emi" class="tab-content">
+      <div class="module-layout">
+        
+        <div class="glass-panel form-panel">
+          <div class="module-title">
+            <h2>EMI Calculator</h2>
+            <p>Calculate your repayment metrics and interest portions in real-time.</p>
+          </div>
+          
+          <form id="emi-form" onsubmit="event.preventDefault();">
+            
+            <div class="form-group">
+              <label class="form-label" for="input-emi-principal">
+                Loan Principal (₹)
+                <span id="val-emi-principal" class="value-bubble">₹5,00,000</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">₹</span>
+                <input id="input-emi-principal" type="number" min="5000" max="50000000" value="500000" class="form-input" oninput="syncInputs('emi-principal')">
+              </div>
+              <input id="slider-emi-principal" type="range" min="10000" max="5000000" step="10000" value="500000" class="range-slider" oninput="syncSliders('emi-principal')">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-emi-interest">
+                Interest Rate (% p.a.)
+                <span id="val-emi-interest" class="value-bubble">10.5%</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">%</span>
+                <input id="input-emi-interest" type="number" min="1" max="36" step="0.1" value="10.5" class="form-input" oninput="syncInputs('emi-interest')">
+              </div>
+              <input id="slider-emi-interest" type="range" min="5" max="25" step="0.25" value="10.5" class="range-slider" oninput="syncSliders('emi-interest')">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-emi-tenure">
+                Tenure (Months)
+                <span id="val-emi-tenure" class="value-bubble">60m</span>
+              </label>
+              <div class="input-wrapper">
+                <span class="input-icon-prefix">⌚</span>
+                <input id="input-emi-tenure" type="number" min="3" max="360" value="60" class="form-input" oninput="syncInputs('emi-tenure')">
+              </div>
+              <input id="slider-emi-tenure" type="range" min="6" max="180" step="6" value="60" class="range-slider" oninput="syncSliders('emi-tenure')">
+            </div>
+
+          </form>
+        </div>
+        
+        <div class="glass-panel result-panel">
+          <div class="info-row" style="margin-bottom: 1rem;">
+            <div class="info-cell">
+              <span class="info-cell-label">Monthly EMI Outflow</span>
+              <span id="result-emi-monthly" class="info-cell-val highlight-val">₹10,747</span>
+            </div>
+            <div class="info-cell">
+              <span class="info-cell-label">Total Principal</span>
+              <span id="result-emi-principal-out" class="info-cell-val">₹5,00,000</span>
+            </div>
+          </div>
+
+          <div class="info-row" style="margin-bottom: 0.5rem;">
+            <div class="info-cell">
+              <span class="info-cell-label">Total Interest Payable</span>
+              <span id="result-emi-interest-out" class="info-cell-val" style="color: var(--color-secondary);">₹1,44,817</span>
+            </div>
+            <div class="info-cell">
+              <span class="info-cell-label">Total Payment</span>
+              <span id="result-emi-total-out" class="info-cell-val">₹6,44,817</span>
+            </div>
+          </div>
+
+          <!-- Chart representation of Principal vs Interest -->
+          <div class="chart-container">
+            <canvas id="emiChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MODULE 5: AI Financial Tips -->
+    <section id="tab-advisory" class="tab-content">
+      <div class="ai-advisor-hero glass-panel">
+        <div class="ai-glow-sparkle"></div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="brain-icon"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0 .98 4.96 2.5 2.5 0 0 0 0 4c-.7 1.4-.3 3 1 3.8a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 4.96.46 2.5 2.5 0 0 0 1-3.8 2.5 2.5 0 0 0 0-4 2.5 2.5 0 0 0 .98-4.96 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5Z"/><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        <h2>AI-Powered Financial Strategy Advisory</h2>
+        <p>Leverages Claude AI generative reasoning to structure customized financial optimizations based on your eligibility assessment and credit bands.</p>
+        
+        <button id="btn-generate-ai" class="btn-primary" style="margin: 1.5rem auto 0 auto;" onclick="generateAITips()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          Generate Advisory Tips
+        </button>
+      </div>
+
+      <div class="glass-panel" id="advisory-result-box" style="padding: 2.25rem; min-height: 200px; position: relative;">
+        <!-- Loading -->
+        <div id="advisory-loading" class="loading-overlay">
+          <div class="spinner"></div>
+        </div>
+
+        <div id="advisory-placeholder" class="result-placeholder">
+          <div class="result-placeholder-icon">✨</div>
+          <h3>Awaiting Execution</h3>
+          <p>Please click the generate button. If you've run the eligibility check, the tips will prioritize those parameters.</p>
+        </div>
+
+        <div id="advisory-result-data" class="result-data" style="display: none;">
+          <div class="advice-summary-box">
+            <span class="advice-summary-title">Financial Health Assessment</span>
+            <p id="advice-summary-text" class="advice-summary-text">Simulated assessment structure.</p>
+          </div>
+
+          <div id="advice-cards" class="advice-cards-grid">
+            <!-- Dynamically populated cards -->
+            <div class="glass-panel advice-card">
+              <div class="advice-card-icon">⚡</div>
+              <div class="advice-card-content">
+                <h4>Recommendation 1</h4>
+                <p>Increase monthly deposit balances to establish credit history credentials.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>FinWise AI © 2026. Made with Dark Glassmorphic Styling. Demo mode enabled by default.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.75rem;">Disclaimers: Generative advisory tips are not certified investment counseling.</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="glass-panel modal-card">
+      <div class="modal-header">
+        <h3>Backend API Configurations</h3>
+        <button id="settings-close-btn" class="modal-close">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1.5rem;">Configure live Google Sheets logging and Claude AI advisory engines. If blank, simulated local routines will execute.</p>
+        
+        <div class="form-group">
+          <label class="form-label" for="settings-sheets-url">Google Apps Script Web App URL</label>
+          <input id="settings-sheets-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="form-input" style="padding-left: 1rem;">
+          <span class="help-text">Endpoint used for transaction logging and Anthropic Claude proxy requests.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="settings-claude-key">Anthropic Claude API Key</label>
+          <input id="settings-claude-key" type="password" placeholder="sk-ant-..." class="form-input" style="padding-left: 1rem;">
+          <span class="help-text">Used by the Google Apps Script proxy to request recommendations. (Never exposed in client logs).</span>
+        </div>
+
+        <button id="settings-save-btn" class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="saveSettings()">Save Connection Configurations</button>
+
+        <div id="settings-status-box" class="status-indicator">
+          <div class="status-dot"></div>
+          <span id="settings-status-label">Offline Simulation Mode</span>
+        </div>
+
+        <!-- Collapsible guide -->
+        <details style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+          <summary style="font-size: 0.85rem; font-weight: 700; cursor: pointer; color: #cbd5e1; outline: none;">
+            Setup Guide & Google Apps Script Code
+          </summary>
+          
+          <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <p>1. Create a new Google Sheet spreadsheet.</p>
+            <p>2. Open <strong>Extensions &gt; Apps Script</strong>.</p>
+            <p>3. Delete existing template code, paste the script below, and click Save.</p>
+            <p>4. Click <strong>Deploy &gt; New Deployment</strong>. Select type <strong>Web App</strong>.</p>
+            <p>5. Configure execution as <strong>"Me"</strong> and access to <strong>"Anyone"</strong>.</p>
+            <p>6. Click deploy, authorize access permissions, and copy the Web App Exec URL here.</p>
+            
+            <div class="code-block-wrapper">
+              <div class="code-header">
+                <span>google_apps_script.js</span>
+                <button id="btn-copy-code" class="code-copy-btn" onclick="copyScriptCode()">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  Copy Code
+                </button>
+              </div>
+              <div class="code-scroll">
+                <pre id="code-script-reference">
+// The script contents are copied from the workspace file google_apps_script.js
+                </pre>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS IMPORTS ==================== -->
+  <!-- Chart.JS CDN for Donut Graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Main Application Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
